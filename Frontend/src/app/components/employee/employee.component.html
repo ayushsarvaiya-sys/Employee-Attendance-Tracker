@@ -1,0 +1,141 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <h1 class="mb-4">Employee Management</h1>
+
+      <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show">
+        {{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+      </div>
+
+      <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show">
+        {{ successMessage }}
+        <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+      </div>
+
+      <div class="card mb-5">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Create New Employee</h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="mb-3">
+              <label for="firstName" class="form-label">First Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="firstName"
+                formControlName="firstName"
+                [class.is-invalid]="getFieldError('firstName')"
+              />
+              <div class="invalid-feedback d-block" *ngIf="getFieldError('firstName')">
+                {{ getFieldError('firstName') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="lastName"
+                formControlName="lastName"
+                [class.is-invalid]="getFieldError('lastName')"
+              />
+              <div class="invalid-feedback d-block" *ngIf="getFieldError('lastName')">
+                {{ getFieldError('lastName') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email"
+                formControlName="email"
+                [class.is-invalid]="getFieldError('email')"
+              />
+              <div class="invalid-feedback d-block" *ngIf="getFieldError('email')">
+                {{ getFieldError('email') }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="policyId" class="form-label">Policy</label>
+              <select 
+                class="form-select" 
+                id="policyId"
+                formControlName="policyId"
+                [class.is-invalid]="getFieldError('policyId')"
+              >
+                <option value="0" disabled>Select a policy</option>
+                <option *ngFor="let policy of policies" [value]="policy.id">
+                  {{ policy.name }} (Min: {{ policy.minDailyHours }} hrs)
+                </option>
+              </select>
+              <div class="invalid-feedback d-block" *ngIf="getFieldError('policyId')">
+                {{ getFieldError('policyId') }}
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="isSubmitting || isLoading"
+              >
+                {{ isSubmitting ? 'Creating...' : 'Create Employee' }}
+              </button>
+              <button 
+                type="button" 
+                class="btn btn-secondary"
+                (click)="onReset()"
+              >
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-secondary text-white">
+          <h5 class="mb-0">Employee List</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="isLoading" class="text-center py-5">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+          </div>
+
+          <div *ngIf="!isLoading && employees.length === 0" class="alert alert-info">
+            No employees found
+          </div>
+
+          <div *ngIf="!isLoading && employees.length > 0" class="table-responsive">
+            <table class="table table-hover table-striped">
+              <thead class="table-light">
+                <tr>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>Email</th>
+                  <th>Policy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let emp of employees">
+                  <td>{{ emp.firstName }}</td>
+                  <td>{{ emp.lastName }}</td>
+                  <td>{{ emp.email }}</td>
+                  <td>{{ emp.policyName }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

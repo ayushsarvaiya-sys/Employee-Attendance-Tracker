@@ -1,0 +1,55 @@
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">Employee Attendance Tracker</span>
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a 
+            routerLink="/employees" 
+            routerLinkActive="active" 
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            Employees
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/attendance" 
+            routerLinkActive="active" 
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            Attendance
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/report" 
+            routerLinkActive="active" 
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            Reports
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,118 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-10 offset-lg-1">
+      <h1 class="mb-4">Daily Attendance Report</h1>
+
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Load Report</h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form">
+            <div class="row">
+              <div class="col-md-9">
+                <label for="selectedDate" class="form-label">Select Date</label>
+                <input 
+                  type="date" 
+                  class="form-control" 
+                  id="selectedDate"
+                  formControlName="selectedDate"
+                />
+              </div>
+              <div class="col-md-3 d-flex align-items-end">
+                <button 
+                  type="button"
+                  class="btn btn-primary w-100"
+                  (click)="loadReport()"
+                  [disabled]="isSubmitting"
+                >
+                  {{ isSubmitting ? 'Loading...' : 'Load Report' }}
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show mt-3">
+            {{ errorMessage }}
+            <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+          </div>
+
+          <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show mt-3">
+            {{ successMessage }}
+            <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="reportData.length > 0" class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+          <h5 class="mb-0">Summary for {{ form.get('selectedDate')?.value }}</h5>
+        </div>
+        <div class="card-body">
+          <div class="row text-center">
+            <div class="col-md-3">
+              <h6>Present</h6>
+              <p class="h4 text-success">{{ getTotalPresent() }}</p>
+            </div>
+            <div class="col-md-3">
+              <h6>Absent</h6>
+              <p class="h4 text-danger">{{ getTotalAbsent() }}</p>
+            </div>
+            <div class="col-md-3">
+              <h6>Short Hours</h6>
+              <p class="h4 text-warning">{{ getTotalShortHours() }}</p>
+            </div>
+            <div class="col-md-3">
+              <h6>Violations</h6>
+              <p class="h4 text-danger">{{ getTotalViolations() }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Attendance Records</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="reportData.length === 0" class="alert alert-info">
+            No attendance records found. Select a date and load the report.
+          </div>
+
+          <div *ngIf="reportData.length > 0" class="table-responsive">
+            <table class="table table-hover table-striped">
+              <thead class="table-light">
+                <tr>
+                  <th>Employee</th>
+                  <th>Policy</th>
+                  <th>Min Hours</th>
+                  <th>Status</th>
+                  <th>Hours Worked</th>
+                  <th>Flag</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let record of reportData">
+                  <td>{{ record.fullName }}</td>
+                  <td>{{ record.policyName }}</td>
+                  <td>{{ record.minDailyHours }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="record.status === 'Present' ? 'bg-success' : record.status === 'Absent' ? 'bg-danger' : 'bg-warning'">
+                      {{ record.status }}
+                    </span>
+                  </td>
+                  <td>{{ record.hoursWorked }}</td>
+                  <td>
+                    <span [ngClass]="record.dailyFlag === 'PolicyViolation' ? 'text-danger fw-bold' : 'text-success'">
+                      {{ record.dailyFlag }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
